@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-agent"
+version = "1.0.0"
+description = "多智能体科技论文分析与推导系统 — 论文解析 / 知识推导 / 想法生论文"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Jiangsheng Yu"},
+]
+maintainers = [
+    {name = "Jiangsheng Yu"},
+]
+keywords = ["scientific-paper", "llm", "multi-agent", "knowledge-graph", "derivation", "idea-to-paper", "ollama"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "httpx>=0.27.0",
+    "PyMuPDF>=1.24.0",
+    "networkx>=3.2",
+    "scholarly>=1.7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yujiangsheng/Paper_Agent"
+Repository = "https://github.com/yujiangsheng/Paper_Agent"
+Documentation = "https://github.com/yujiangsheng/Paper_Agent/tree/main/docs"
+"Bug Tracker" = "https://github.com/yujiangsheng/Paper_Agent/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+paper-agent = "paper_agent.main:main"
+idea-to-paper = "paper_agent.idea_to_paper:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["paper_agent*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

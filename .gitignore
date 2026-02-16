@@ -1,0 +1,62 @@
+# ═══════════════════════════════════════════════════════
+#  Paper Agent — .gitignore
+# ═══════════════════════════════════════════════════════
+
+# ── Python 字节码 ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# ── 打包/分发 ──
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+sdist/
+wheels/
+
+# ── 虚拟环境 ──
+.venv/
+venv/
+ENV/
+env/
+
+# ── IDE / 编辑器 ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ── 系统文件 ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── 测试/覆盖率 ──
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ── mypy / 类型检查 ──
+.mypy_cache/
+.pytype/
+
+# ── 运行时产生的数据 ──
+data/
+output/
+output_*/
+test_papers/
+
+# ── 日志 ──
+*.log
+logs/
+
+# ── Jupyter ──
+.ipynb_checkpoints/
